@@ -3,6 +3,7 @@ import "../../card.css"
 import radio from "../../assets/images/radio.svg"
 import kibana from "../../assets/images/log_400.svg"
 import radioshackle from "../../assets/images/radioshackle.svg"
+import cronjob from "../../assets/images/cronjob_400.svg"
 import "./Dashboard.css"
 import { useNavigate } from "react-router-dom"
 /**
@@ -14,6 +15,8 @@ function Dashboard() {
 	const navToRadioshackle = () => { navigate("/radioshackle") }
 	const navToSWLog = () => { navigate("/shortwave") }
 	const navToKibanaLog = () => { navigate("/kibana") }
+
+	const navToCronJobStatus = () => { navigate("/cronjob") }
 
 	return (<div className="main-div">
 		<div className="div-card div-card-dash" onClick={navToRadioshackle}>
@@ -27,6 +30,10 @@ function Dashboard() {
 		<div className="div-card div-card-dash" onClick={navToKibanaLog}>
 			<img src={kibana} />
 			<p>Kibana</p>
+		</div>
+		<div className="div-card div-card-dash" onClick={navToCronJobStatus}>
+			<img src={cronjob} />
+			<p>Cron Job</p>
 		</div>
 	</div>)
 

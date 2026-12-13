@@ -15,7 +15,9 @@ import RadioShackleRandomSearch from './views/radioshackleDash/RadioShackleRando
 import CheckAStation from './views/radioshackleDash/CheckAStation';
 import RadioShackleDownloadStation from './views/radioshackleDash/RadioShackleDownloadStation';
 import KibanaDash from './views/kibanaDash/KibanaDash';
+import CronJobStatusTable from './views/cronJob/CronJobStatusTable';
 import KibanaIndividualLog from './views/kibanaDash/KibanaIndividualLog';
+
 function App() {
   const Test = () => <div>Test</div>
 
@@ -27,9 +29,8 @@ function App() {
           <Route exact path='/' element={<RequiredAuth> <Dash /></RequiredAuth>} />
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/dash" element={<RequiredAuth>  <Dash /></RequiredAuth>} />
-          <Route exact path="/shortwave" element={<RequiredAuth><ShortwaveDash /></RequiredAuth>} >
-
-          </Route>
+          <Route exact path="/shortwave" element={<RequiredAuth><ShortwaveDash /></RequiredAuth>} />
+          <Route exact path="/cronjob" element={<RequiredAuth><CronJobStatusTable /></RequiredAuth>} ></Route>
           <Route exact path="/radioshackle" element={<RequiredAuth><RadioshackleHolder /></RequiredAuth>} >
             <Route exact path="dash" element={<RadioShackleDash />} />
             <Route exact path="add" element={<AddRadioshackleStation />} />
@@ -39,6 +40,7 @@ function App() {
             <Route exact path="stations/:id" element={<RadioShackleIndividualRadioInfo />} />
             <Route exact path="search/:id" element={<RadioShackleIndividualRadioInfo />} />
             <Route exact path="/radioshackle/download-station" element={<RadioShackleDownloadStation />} />
+
 
           </Route>
           <Route exact path="/kibana" element={<RequiredAuth><KibanaDash /></RequiredAuth>} >
